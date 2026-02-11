@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfect Meal Match</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="setup" class="panel">
+        <h1>Perfect Meal Match</h1>
+        <p>Create a room or join one, set your nickname, pick Meal In or Takeaway, then swipe together.</p>
+
+        <div class="row split">
+          <button id="createRoomBtn" class="secondary-btn">Create room</button>
+          <button id="joinRoomBtn" class="secondary-btn">Join room</button>
+        </div>
+
+        <label>
+          Nickname
+          <input id="nameInput" maxlength="32" placeholder="ChefAlex" />
+        </label>
+
+        <label>
+          Room code
+          <input id="roomInput" maxlength="20" placeholder="MEAL-8421" />
+        </label>
+
+        <fieldset class="mode-picker">
+          <legend>What are you swiping for?</legend>
+          <label class="inline-option"><input type="radio" name="mealType" value="cook" checked /> Meal In (cook at home)</label>
+          <label class="inline-option"><input type="radio" name="mealType" value="takeaway" /> Takeaway</label>
+        </fieldset>
+
+        <button id="startBtn">Continue to swiping</button>
+        <p class="hint">Tip: Share the room code with one other person and use the same mode.</p>
+      </section>
+
+      <section id="matcher" class="panel hidden">
+        <header class="status">
+          <div><strong>Room:</strong> <span id="roomLabel"></span></div>
+          <div><strong>Mode:</strong> <span id="modeLabel"></span></div>
+          <div><strong>Connected:</strong> <span id="presenceLabel">1 / 2</span></div>
+        </header>
+
+        <article id="card" class="card" tabindex="0" aria-live="polite">
+          <img id="mealImage" class="meal-image" alt="Meal option image" />
+          <h2 id="mealName"></h2>
+          <p id="mealMeta"></p>
+          <small>Swipe left = No, swipe right = Yes</small>
+        </article>
+
+        <div class="actions">
+          <button id="noBtn" class="no">👎 No</button>
+          <button id="yesBtn" class="yes">👍 Yes</button>
+        </div>
+
+        <aside class="panel secondary">
+          <h3>Matches</h3>
+          <ul id="matchList"></ul>
+          <div id="recipePanel" class="recipe hidden">
+            <h4 id="recipeTitle"></h4>
+            <p id="recipeDescription"></p>
+            <h5>Ingredients</h5>
+            <ul id="ingredientList"></ul>
+            <h5>Recipe</h5>
+            <ol id="recipeSteps"></ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="assertive"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

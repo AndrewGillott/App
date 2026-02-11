@@ -1,0 +1,11 @@
+{
+  "name": "perfect-meal-match",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Two-user meal swipe matcher with real room sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  }
+}
